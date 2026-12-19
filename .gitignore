@@ -1,4 +1,3 @@
 .vscode
 .hintrc
-/images/flowchart
-/src/images/screenshots
+./src/images/screenshots
