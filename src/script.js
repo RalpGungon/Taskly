@@ -366,7 +366,7 @@ const renderTaskCard = function (taskData, isDetailedTask = false) {
 
   task.innerHTML = `
     <div class="task-card__checkbox">
-      <input type="checkbox" aria-label="Mark task as complete" ${isCompleted ? "checked" : ""}>
+      <input type="checkbox" name="task-complete" aria-label="Mark task as complete" ${isCompleted ? "checked" : ""}>
     </div>
     <div class="task-card__content">
       <h3 class="task-card__title">${taskName}</h3>

@@ -388,7 +388,9 @@
         <div class="quick-task__wrap">
             <div class="quick-task__box">
                 <div class="custom-icon task-form__open-btn">+</div>
-                <input class="add-input" type="text" placeholder="Add a new task... press Enter or click +">
+                <label for="quick-task-input" class="visually-hidden">Quick add task</label>
+                <input class="add-input" id="quick-task-input" name="quick-task" type="text"
+                    autocomplete="off" placeholder="Add a new task... press Enter or click +">
                 <div class="chips-row">
                     <span class="chip" id="chip-high" data-priority="high">High</span>
                     <span class="chip" id="chip-med" data-priority="medium">Medium</span>
@@ -413,15 +415,16 @@
 
             <!-- Form group 1 -->
             <div class="form-group">
-                <label class="form-group__label">Task name</label>
-                <input name="task-name" class="form-group__input" type="text" placeholder="What needs to be done?"
-                    required>
+                <label for="task-name" class="form-group__label">Task name</label>
+                <input name="task-name" id="task-name" class="form-group__input" type="text"
+                    autocomplete="off" placeholder="What needs to be done?" required>
             </div>
 
             <!-- Form group 2 -->
             <div class="form-group">
-                <label class="form-group__label">Description (optional)</label>
-                <textarea name="description" id="textarea" placeholder="Add more details..." required></textarea>
+                <label for="textarea" class="form-group__label">Description (optional)</label>
+                <textarea name="description" id="textarea" autocomplete="off"
+                    placeholder="Add more details..." required></textarea>
             </div>
 
             <!-- Form group 3 -->
@@ -429,8 +432,9 @@
 
                 <!-- Priority options -->
                 <div class="select-group">
-                    <label for="task-priority__label" class="priority-label">Priority</label>
-                    <select name="priority" id="task-priority" class="priority-options select" title="Priority">
+                    <label for="task-priority" class="priority-label">Priority</label>
+                    <select name="priority" id="task-priority" class="priority-options select"
+                        autocomplete="off" title="Priority">
                         <option value="High">High priority</option>
                         <option value="Medium">Medium priority</option>
                         <option value="Low" selected>Low priority</option>
@@ -439,8 +443,9 @@
 
                 <!-- Category options -->
                 <div class="select-group">
-                    <label for="task-category__label" class="category-label">Category</label>
-                    <select name="category" id="task-category" class="category-options select" title="Category">
+                    <label for="task-category" class="category-label">Category</label>
+                    <select name="category" id="task-category" class="category-options select"
+                        autocomplete="off" title="Category">
                         <option value="Work">Work</option>
                         <option value="Personal" selected>Personal</option>
                         <option value="Health">Health</option>
@@ -453,8 +458,8 @@
             <!-- Form group 4 -->
             <div class="form-group">
                 <label for="task-due-time" class="form-group__label">Due time</label>
-                <input name="due-time" class="form-group__input" type="time" id="task-due-time" title="Due time"
-                    required>
+                <input name="due-time" class="form-group__input" type="time" id="task-due-time"
+                    autocomplete="off" title="Due time" required>
             </div>
 
             <!-- Form group 5 -->
@@ -479,31 +484,32 @@
         <div class="task__name">Finalize Quizly UI mockup screens</div>
 
         <div class="task__body">
-            <label for="details" class="label__details">Details</label>
+            <div class="label__details">Details</div>
 
             <div class="task__meta task__meta--priority">
-                <label class="label__priority">Priority</label>
+                <span class="label__priority">Priority</span>
                 <span class="detail-priority"></span>
             </div>
 
             <div class="task__meta task__meta--category">
-                <label class="label__category">Category</label>
+                <span class="label__category">Category</span>
                 <span class="detail-category"></span>
             </div>
 
             <div class="task__meta task__meta--duetime">
-                <label class="label__dueTime">Due time</label>
+                <span class="label__dueTime">Due time</span>
                 <span class="detail-due-time"></span>
             </div>
 
             <div class="task__meta task__meta--status">
-                <label class="label__status">Status</label>
+                <span class="label__status">Status</span>
                 <span class="detail-status"></span>
             </div>
 
             <div class="task__notes">
                 <label for="notes" class="label__note">Notes</label>
-                <textarea name="notes" id="notes" placeholder="Add notes here..." readonly></textarea>
+                <textarea name="notes" id="notes" autocomplete="off"
+                    placeholder="Add notes here..." readonly></textarea>
             </div>
         </div>
         <button type="button" class="panel-delete-btn">Delete task</button>
@@ -528,12 +534,14 @@
             <!-- LOG IN FORM -->
             <form class="signIn-form showForm" data-form="signin">
                 <div class="signIn-group">
-                    <label>Email address</label>
-                    <input type="email" placeholder="you@example.com" required>
+                    <label for="signin-email">Email address</label>
+                    <input id="signin-email" name="email" type="email" autocomplete="email"
+                        placeholder="you@example.com" required>
                 </div>
                 <div class="signIn-group">
-                    <label>Password</label>
-                    <input type="password" placeholder="Enter your password" required>
+                    <label for="signin-password">Password</label>
+                    <input id="signin-password" name="password" type="password"
+                        autocomplete="current-password" placeholder="Enter your password" required>
                 </div>
                 <button type="submit" class="signIn-btn-submit">Sign in to Taskly</button>
             </form>
@@ -542,16 +550,19 @@
             <!-- SIGN UP FORM -->
             <form class="signUp-form" data-form="signup">
                 <div class="signUp-group">
-                    <label>Full name</label>
-                    <input name="fullname" type="text" placeholder="John Doe" required>
+                    <label for="signup-fullname">Full name</label>
+                    <input id="signup-fullname" name="fullname" type="text" autocomplete="name"
+                        placeholder="John Doe" required>
                 </div>
                 <div class="signUp-group">
-                    <label>Email address</label>
-                    <input name="email" type="email" placeholder="you@example.com" required>
+                    <label for="signup-email">Email address</label>
+                    <input id="signup-email" name="email" type="email" autocomplete="email"
+                        placeholder="you@example.com" required>
                 </div>
                 <div class="signUp-group">
-                    <label>Password</label>
-                    <input name="password" type="password" placeholder="Enter your password" minlength="8" required>
+                    <label for="signup-password">Password</label>
+                    <input id="signup-password" name="password" type="password" autocomplete="new-password"
+                        placeholder="Enter your password" minlength="8" required>
                 </div>
                 <button type="submit" class="signUp-btn-submit">Create my account</button>
             </form>
